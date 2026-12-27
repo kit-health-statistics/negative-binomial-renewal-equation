@@ -40,3 +40,9 @@ The Bayesian analysis in Figure S12 follows Ho et al. (2023), *Accounting for th
 | [short_generation_times.R](functions/short_generation_times.R) | Run simulations, compute binned total variation distances and draw the panels for S9 and S10 |
 | [underreporting_simulation.R](functions/underreporting_simulation.R) | Calculate infectiousness and compare mixture distributions for S1–S3 and S5–S7 |
 
+## License
+
+The original R code in this repository is licensed under the
+[MIT License](LICENSE).
+
+The license does not extend to third-party data or software.
