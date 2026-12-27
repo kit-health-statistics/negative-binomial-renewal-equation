@@ -1,0 +1,23 @@
+# R and RStudio session files
+.Rproj.user/
+.Rhistory
+.RData
+.RDataTmp
+.Ruserdata
+.Renviron
+/Rplots.pdf
+
+# Local CmdStan builds of models/negbinrt.stan
+/models/negbinrt.exe
+/models/negbinrt
+/models/negbinrt.hpp
+/models/negbinrt.o
+
+# Operating system metadata
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Keep the generated figures under version control
+!/figures/
+!/figures/*.pdf
