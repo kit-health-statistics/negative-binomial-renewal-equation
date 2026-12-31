@@ -11,9 +11,9 @@ This repository contains the R code, data, Stan model and all 15 figure PDFs acc
 | Figure PDF | Script | Analysis |
 |---|---|---|
 | [1](figures/Figure1.pdf), [2](figures/Figure2.pdf) | [Figure_1_2.R](scripts/Figure_1_2.R) | Freetown estimates for individual mechanisms (1) and pairs of mechanisms (2) |
-| [S1](figures/FigureS1.pdf), [S2](figures/FigureS2.pdf), [S3](figures/FigureS3.pdf) | [Figure_S1_S3.R](scripts/Figure_S1_S3.R) | Underreporting of Poisson incidence, with detailed distribution comparisons in S2 and S3 |
+| [S1](figures/FigureS1.pdf), [S2](figures/FigureS2.pdf), [S3](figures/FigureS3.pdf) | [Figure_S1_S2_S3.R](scripts/Figure_S1_S2_S3.R) | Underreporting of Poisson incidence, with detailed distribution comparisons in S2 and S3 |
 | [S4](figures/FigureS4.pdf) | [Figure_S4.R](scripts/Figure_S4.R) | Apparent overdispersion from misspecifying the generation time distribution |
-| [S5](figures/FigureS5.pdf), [S6](figures/FigureS6.pdf), [S7](figures/FigureS7.pdf) | [Figure_S5_S7.R](scripts/Figure_S5_S7.R) | Underreporting of NegBin-L incidence with underlying dispersion 0.5, 2 and 5, respectively |
+| [S5](figures/FigureS5.pdf), [S6](figures/FigureS6.pdf), [S7](figures/FigureS7.pdf) | [Figure_S5_S6_S7.R](scripts/Figure_S5_S6_S7.R) | Underreporting of NegBin-L incidence with underlying dispersion 0.5, 2 and 5, respectively |
 | [S8](figures/FigureS8.pdf) | [Figure_S8.R](scripts/Figure_S8.R) | Individual variation in transmissibility and clustering, evaluated by Panjer recursion |
 | [S9](figures/FigureS9.pdf) | [Figure_S9.R](scripts/Figure_S9.R) | Short generation times and clustering |
 | [S10](figures/FigureS10.pdf) | [Figure_S10.R](scripts/Figure_S10.R) | Short generation times and individual variation in transmissibility |
