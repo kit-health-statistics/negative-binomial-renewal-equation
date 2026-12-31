@@ -491,7 +491,7 @@ plot_panel(ec, "E", expression(phi), expression(rho[0]),
            xticks = seq(1, 3.5, by = 0.5), yticks = seq(0, 2.5, by = 0.5))
 
 # F: short generation times and individual variation
-plot_panel(fc, "F", expression(rho[0]), vmr_label,
+plot_panel(fc, "F", expression(rho[0]), expression(xi[ind]),
            xlim = c(0, 2.2), ylim = c(0, 10), h = xi_data,
            xticks = seq(0, 2, by = 0.5), yticks = seq(0, 10, by = 2))
 

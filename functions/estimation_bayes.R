@@ -3,16 +3,16 @@
 
 estimate_bayes <- function(I_incid, si_dist,
                               seed = 123,
-                              chains = 1,
-                              iter_warmup = 10000,
-                              iter_sampling = 10000) {
+                              chains = 4,
+                              iter_warmup = 2500,
+                              iter_sampling = 2500) {
   
   # Prepare data for bayesian estimation
   
   rt.real.data <- list(T=length(I_incid),
                        S=length(si_dist)-1,
                        I=I_incid,
-                       w=w[2:length(si_dist)],
+                       w=si_dist[2:length(si_dist)],
                        tau=7)
   
   # Compile Stan model
@@ -30,6 +30,18 @@ estimate_bayes <- function(I_incid, si_dist,
     iter_sampling = iter_sampling
   )
   
+  # diagnostics
+  
+  diagnostics <- rt.fit$summary(
+    variables = c("r", "p", "sigma")
+  )
+  
+  print(max(diagnostics$rhat))
+  print(min(diagnostics$ess_bulk))
+  print(min(diagnostics$ess_tail))
+  
+  print(rt.fit$diagnostic_summary())
+  
   # Extract posterior draws
   
   r_m <- rt.fit$draws("r", format = "draws_matrix")
@@ -41,7 +53,7 @@ estimate_bayes <- function(I_incid, si_dist,
   
   rt_m     <- r_m * (1 - p_m) / p_m      # Rt
   disp_m   <- (1 - p_m) / p_m            # disp
-  target_m <- rt_m / disp_m              # rt * 1/disp  (= r*(1-p)^2/p^2)
+  target_m <- rt_m / disp_m              
   
   # Calculate posterior summaries
   

@@ -67,7 +67,13 @@ estimate_glmmTMB <- function(I_incid, si_dist, t_window = 7, level = 0.9,
       )
       
       # Fix 1: discard windows where the base fit did not converge
-      if (!is.null(fit) && fit$fit$convergence != 0) fit <- NULL
+      if (!is.null(fit) &&
+          (!isTRUE(fit$fit$convergence == 0) ||
+           !isTRUE(fit$sdr$pdHess))) {
+        
+        warning(sprintf("Unreliable fit in window ending at t = %d", t))
+        fit <- NULL
+      }
       
       if (!is.null(fit)){
         pars <- fit$fit$par
@@ -107,7 +113,7 @@ estimate_glmmTMB <- function(I_incid, si_dist, t_window = 7, level = 0.9,
             t = t, t_start = t - length(w) + 1, t_end = t,
             theta = c(
               beta = unname(pars["beta"]),
-              betadisp = unname(pars["betadisp"])
+              betadisp = unname(pars[i_disp == 1])
             ),
             V_theta = V_full[
               c("(Intercept)", "disp~(Intercept)"),
@@ -154,7 +160,7 @@ estimate_glmmTMB <- function(I_incid, si_dist, t_window = 7, level = 0.9,
 }
 
 # Function to compute the short generation times reproduction number
-compute_R_short <- function(window_cache, level = 0.9, nsim = 2000, seed = NULL){
+compute_R_short <- function(window_cache, level = 0.9, nsim = 2000, seed = 123){
   if (!is.null(seed)) set.seed(seed)
   alpha <- 1 - level
   

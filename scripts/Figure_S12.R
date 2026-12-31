@@ -139,7 +139,7 @@ legend_y <- grconvertY(
 legend(
   x = legend_x,
   y = legend_y,
-  legend = c("Ho et al.", "Zhang et al."),
+  legend = c("Bayesian MCMC", "Maximum likelihood"),
   col = c("red3", "blue3"),
   lty = 1,
   lwd = 2.5,
